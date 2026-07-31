@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-4">
+        Smart Public Parking System
+    </h1>
+
+    <p class="lead mt-3">
+        Find and reserve parking spaces across malls, hospitals,
+        airports, colleges and public parking areas.
+    </p>
+
+    <a href="{% url 'parking_list' %}" class="btn btn-primary btn-lg mt-3">
+        Find Parking
+    </a>
+
+</div>
+
+{% endblock %}

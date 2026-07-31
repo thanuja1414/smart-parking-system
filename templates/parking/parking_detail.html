@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ parking_lot.name }}</h2>
+
+<div class="card mb-4 shadow">
+    <div class="card-body">
+
+        <p><strong>📍 City:</strong> {{ parking_lot.city }}</p>
+
+        <p><strong>🏢 Type:</strong> {{ parking_lot.get_parking_type_display }}</p>
+
+        <p><strong>📍 Address:</strong> {{ parking_lot.address }}</p>
+
+        <p>
+            <strong>🟢 Available Slots:</strong>
+            {{ parking_lot.available_slots }}/{{ parking_lot.total_slots }}
+        </p>
+
+    </div>
+</div>
+
+<h3>Available Slots</h3>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Slot</th>
+<th>Floor</th>
+<th>Vehicle</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for slot in slots %}
+
+<tr>
+
+<td>{{ slot.slot_number }}</td>
+
+<td>{{ slot.floor }}</td>
+
+<td>{{ slot.vehicle_type }}</td>
+
+<td>
+
+<span class="badge bg-success">
+
+{{ slot.status }}
+
+</span>
+
+</td>
+
+<td>
+
+<a href="{% url 'book_slot' slot.id %}"
+
+class="btn btn-primary btn-sm">
+
+Book
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="5">
+
+No Available Slots
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

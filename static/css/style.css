@@ -1,0 +1,22 @@
+body{
+    background:#f4f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card{
+    border:none;
+    border-radius:18px;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 30px rgba(0,0,0,0.15);
+}
+.btn{
+    border-radius:30px;
+    font-weight:bold;
+}

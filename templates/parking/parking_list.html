@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">🚗 Available Parking Lots</h2>
+
+<form method="GET" class="row mb-4">
+
+    <div class="col-md-4">
+        <input
+            type="text"
+            name="city"
+            class="form-control"
+            placeholder="Search by City"
+            value="{{ city }}"
+        >
+    </div>
+
+    <div class="col-md-4">
+
+        <select name="type" class="form-select">
+
+            <option value="">All Parking Types</option>
+        
+            <option value="mall" {% if parking_type == "mall" %}selected{% endif %}>
+                Mall
+            </option>
+        
+            <option value="hospital" {% if parking_type == "hospital" %}selected{% endif %}>
+                Hospital
+            </option>
+        
+            <option value="airport" {% if parking_type == "airport" %}selected{% endif %}>
+                Airport
+            </option>
+        
+            <option value="railway" {% if parking_type == "railway" %}selected{% endif %}>
+                Railway Station
+            </option>
+        
+            <option value="college" {% if parking_type == "college" %}selected{% endif %}>
+                College
+            </option>
+        
+            <option value="office" {% if parking_type == "office" %}selected{% endif %}>
+                Office
+            </option>
+        
+            <option value="public" {% if parking_type == "public" %}selected{% endif %}>
+                Public Parking
+            </option>
+        
+        </select>
+    </div>
+
+    <div class="col-md-2">
+
+        <button class="btn btn-primary w-100">
+
+            Search
+
+        </button>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <a href="{% url 'parking_list' %}" class="btn btn-secondary w-100">
+
+            Reset
+
+        </a>
+
+    </div>
+
+</form>
+
+<div class="row">
+
+{% for lot in parking_lots %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-body">
+
+<h4>{{ lot.name }}</h4>
+
+<p>📍 <strong>{{ lot.city }}</strong></p>
+
+<p>🏢 {{ lot.get_parking_type_display }}</p>
+
+<p>
+
+🟢
+
+<span class="badge bg-success">
+
+{{ lot.available_slots }}
+
+Available
+
+</span>
+
+</p>
+
+<p>
+
+🚘
+
+{{ lot.total_slots }}
+
+Total Slots
+
+</p>
+
+<a href="{% url 'parking_detail' lot.id %}"
+
+class="btn btn-primary w-100">
+
+View Details
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-warning">
+
+No Parking Lots Found.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
